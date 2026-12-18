@@ -186,11 +186,11 @@ body {
     }
 
     body.dark-mode input {
-      color: #000000;
+      color: #4b3bf5e6;
     }
 
     body.dark-mode input::placeholder {
-      color: #0969caca;
+      color: #7c8fa1ca;
     }
 
     body.dark-mode .card {
