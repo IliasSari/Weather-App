@@ -107,7 +107,7 @@
         }
 
         // 3. Κλήση του Weather Forecast API για τα τρέχοντα δεδομένα
-        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&wind_speed_unit=kmh&timezone=auto`;
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&wind_speed_unit=kmh&timezone=auto`;
         const response = await fetch(weatherUrl);
 
         if (!response.ok) {
@@ -128,6 +128,7 @@
         card.innerHTML = `
           <h2>${location.name} <small style="font-weight:normal; color:#64748b;">(${location.country})</small></h2>
           <div class="temp">${current.temperature_2m} °C</div>
+          <div class="meta"><strong>Αίσθηση:</strong> ${current.apparent_temperature} °C</div>
           <div class="meta"><strong>Κατάσταση:</strong> ${description}</div>
           <div class="meta"><strong>Υγρασία:</strong> ${current.relative_humidity_2m} %</div>
           <div class="meta"><strong>Άνεμος:</strong> ${current.wind_speed_10m} km/h</div>
